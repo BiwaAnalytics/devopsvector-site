@@ -183,18 +183,18 @@ a { color: var(--blue); text-underline-offset: 3px; }
   position: relative; /* paints over the lower edge of the picture above */
   display: grid;
   grid-template-columns: clamp(64px, 13vw, 190px) minmax(0, 1fr);
-  margin-top: -40px;
+  margin-top: -2.7vw; /* the strip of dirt in the picture grows with the window */
   padding-inline: max(8px, 3vw) var(--gutter);
-  background: linear-gradient(#7b4e3700, #7b4e37 38px, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e);
+  background: linear-gradient(#7b4e3700, #7b4e37 2.6vw, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e);
   color: #fff;
   font-family: var(--round);
   font-size: 19px;
   font-weight: 450;
   line-height: 1.45;
 }
-.hole :focus-visible { outline-color: #fff; }
+.hole :focus-visible, .dig > .bottom :focus-visible { outline-color: #fff; }
 .hole a { color: #fff; }
-.tunnel { overflow: clip; }
+.tunnel { overflow: clip; clip-path: inset(0); /* for Safari 15 */ }
 .tunnel div { position: sticky; top: 42vh; width: 100%; }
 .tunnel div::before {
   content: "";
@@ -208,7 +208,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 
 .depths { padding-left: clamp(14px, 4vw, 60px); }
 .depths > section { padding-block: clamp(34px, 5vw, 72px); }
-.depths > section:first-child { padding-top: 76px; }
+.depths > section:first-child { padding-top: calc(36px + 2.7vw); }
 .depths h1 { font-size: clamp(36px, 5.4vw, 68px); font-weight: 700; }
 .depths h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 650; }
 .depths p { max-width: 52ch; margin-top: 14px; }
@@ -226,7 +226,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .beside .worm { width: clamp(90px, 15vw, 190px); }
 .beside .winner { width: clamp(150px, 26vw, 340px); border-radius: 18px; }
 
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px 34px; margin-top: 26px; max-width: 780px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 22px 34px; margin-top: 26px; max-width: 780px; }
 .controls + p { margin-top: 30px; }
 .controls dt { font-weight: 650; font-size: 21px; }
 .controls dd { margin-top: 2px; }
@@ -237,13 +237,14 @@ a { color: var(--blue); text-underline-offset: 3px; }
 
 /* Pages to read: support and privacy */
 
-.grass { height: 55px; background: url(images/grass.jpg) 50% 0 / auto 100%; }
+.grass { height: 55px; background: url(images/grass.webp) 50% 0 / auto 100%; }
 .read {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(84px, 14vw, 190px);
   gap: 10px clamp(20px, 5vw, 80px);
   max-width: 1040px;
   padding: clamp(30px, 5vw, 64px) var(--gutter) clamp(48px, 7vw, 90px);
+  overflow-wrap: break-word;
 }
 .read > img { position: sticky; top: 30px; }
 .read h1, .read h2 { color: var(--berry); font-family: var(--round); }
