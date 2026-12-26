@@ -147,9 +147,9 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .pig { background: var(--dirt); color: #fff; }
 .pig .meadow { width: 100%; }
 .pig .words {
-  margin-top: -14px;
+  margin-top: -6px;
   padding: 46px var(--gutter) clamp(32px, 3.6vw, 60px) clamp(20px, 3.4vw, 56px);
-  background: linear-gradient(#7b4e3700, #7b4e37 14px);
+  background: linear-gradient(#7b4e3700, #7b4e37 6px);
   font-family: var(--round);
   font-weight: 450;
   font-size: 19px;
@@ -273,9 +273,9 @@ a { color: var(--blue); text-underline-offset: 3px; }
   .beside { grid-template-columns: minmax(0, 1fr); }
   .beside .winner { width: min(100%, 250px); }
   /* The upright picture ends right below the grass. */
-  .hole { margin-top: -6px; background: linear-gradient(#7b4e37, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e); }
+  .hole { margin-top: -1px; background: linear-gradient(#7b4e37, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e); }
   .depths > section:first-child { padding-top: 34px; }
-  .pictures img { height: 250px; object-position: 64% 50%; }
+  .pictures img { height: clamp(190px, 55vw, 250px); object-position: 65% 50%; }
   .read { grid-template-columns: minmax(0, 1fr); }
   .read > img { position: static; grid-row: 1; width: 92px; }
 }
