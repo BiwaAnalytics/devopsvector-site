@@ -1,0 +1,285 @@
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fredoka;
+  src: url(fonts/fredoka.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #10141f;
+  --quiet: #4d5566;
+  --line: #dfe3ea;
+  --blue: #1261e0;
+  --night: #040918;
+  --berry: #7a1646;
+  --dirt: #7b4e37;
+  --gutter: max(20px, 5vw);
+  --round: Fredoka, ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.55 Archivo, system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.05; }
+p { text-wrap: pretty; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 10px 16px; }
+
+/* The strip at the top and the one at the bottom */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding: 14px var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: 19px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand svg { width: 30px; height: 30px; color: var(--blue); }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 16px;
+  text-decoration: none;
+}
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 28px var(--gutter) 36px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 15px;
+}
+.bottom nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bottom nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); }
+.bottom p { max-width: 62ch; padding-top: 10px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { filter: brightness(1.08); }
+
+/* Home: the headline and the two worlds below it share the same two columns */
+
+.home h1, .worlds { display: grid; grid-template-columns: 1fr 1fr; }
+.home h1 {
+  padding-block: clamp(20px, 3.4vw, 52px) clamp(22px, 3vw, 44px);
+  font-size: clamp(31px, 4.7vw, 72px);
+  font-stretch: 116%;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.01;
+}
+.home h1 span { padding-inline: var(--gutter) 20px; }
+.home h1 span + span { padding-inline: clamp(20px, 3.4vw, 56px) var(--gutter); }
+
+/* On very wide screens, both halves of the headline still have two lines. */
+@media (min-width: 761px) { .home h1 span { max-width: calc(10em + 5vw); } }
+
+.world { display: flex; flex-direction: column; overflow: clip; }
+.words { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.words h2 { font-size: clamp(28px, 2.9vw, 42px); }
+.words p { max-width: 50ch; }
+.words .where { font-size: 15px; }
+
+.biwa { background: var(--night); color: #f3f6fc; }
+.biwa .words { padding: clamp(28px, 3.4vw, 56px) clamp(20px, 3.4vw, 56px) clamp(28px, 3vw, 48px) var(--gutter); }
+.biwa h2 { display: flex; align-items: center; gap: 14px; font-weight: 750; font-stretch: 108%; }
+.biwa h2 img { width: 52px; }
+.biwa .where { color: #a9b8d3; }
+.biwa .button { background: #36bdf8; color: #04101f; }
+.biwa :focus-visible { outline-color: #fff; }
+.shot {
+  flex: 1;
+  min-height: 300px;
+  margin-left: var(--gutter);
+  border: 1px solid #25365c;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 14px;
+  background: url(images/biwa-db.webp) 0 0 / auto max(100%, 520px) no-repeat #0a1226;
+}
+
+.pig { background: var(--dirt); color: #fff; }
+.pig .meadow { width: 100%; }
+.pig .words {
+  margin-top: -14px;
+  padding: 46px var(--gutter) clamp(32px, 3.6vw, 60px) clamp(20px, 3.4vw, 56px);
+  background: linear-gradient(#7b4e3700, #7b4e37 14px);
+  font-family: var(--round);
+  font-weight: 450;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.pig .words h2 { font-weight: 650; }
+.pig .words .where { font-size: 16px; color: #ffe9d2; }
+.pig .button { background: #fff; color: var(--berry); }
+.pig :focus-visible { outline-color: #fff; }
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: clamp(44px, 6vw, 92px);
+}
+.about > div { padding-inline: var(--gutter) 20px; }
+.about > div + div { padding-inline: clamp(20px, 3.4vw, 56px) var(--gutter); }
+.about h2 { margin-bottom: 18px; font-size: clamp(26px, 2.5vw, 36px); font-weight: 750; font-stretch: 110%; }
+.about p { max-width: 54ch; }
+.about p + p { margin-top: 14px; }
+.mail { display: grid; gap: 18px; }
+.mail dt { color: var(--quiet); }
+.mail dd a { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Little Pig: the page is a hole in the ground. The pig stays in view, so scrolling digs. */
+
+.dig { background: #33215e; }
+.dig > .top { background: #fff; }
+.sky img { width: 100%; }
+.hole {
+  position: relative; /* paints over the lower edge of the picture above */
+  display: grid;
+  grid-template-columns: clamp(64px, 13vw, 190px) minmax(0, 1fr);
+  margin-top: -40px;
+  padding-inline: max(8px, 3vw) var(--gutter);
+  background: linear-gradient(#7b4e3700, #7b4e37 38px, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e);
+  color: #fff;
+  font-family: var(--round);
+  font-size: 19px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+.hole :focus-visible { outline-color: #fff; }
+.hole a { color: #fff; }
+.tunnel { overflow: clip; }
+.tunnel div { position: sticky; top: 42vh; width: 100%; }
+.tunnel div::before {
+  content: "";
+  position: absolute;
+  inset: -6000px 17% 45%;
+  border-radius: 0 0 60px 60px;
+  background: #2b0f1c;
+  opacity: 0.62;
+}
+.tunnel img { position: relative; width: 100%; }
+
+.depths { padding-left: clamp(14px, 4vw, 60px); }
+.depths > section { padding-block: clamp(34px, 5vw, 72px); }
+.depths > section:first-child { padding-top: 76px; }
+.depths h1 { font-size: clamp(36px, 5.4vw, 68px); font-weight: 700; }
+.depths h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 650; }
+.depths p { max-width: 52ch; margin-top: 14px; }
+.meters { color: #ffe08a; font-weight: 600; }
+.meters + h2 { margin-top: 6px; }
+.soon { color: #ffe08a; font-size: 23px; font-weight: 600; }
+.pictures { display: grid; grid-template-columns: 1fr auto; gap: clamp(12px, 2vw, 26px); margin-top: 28px; }
+.pictures img { width: 100%; height: clamp(220px, 34vw, 480px); object-fit: cover; border-radius: 18px; }
+.pictures img + img { width: auto; }
+
+.gems { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px 8px; margin-top: 26px; padding: 0; list-style: none; max-width: 860px; }
+.gems li { display: grid; justify-items: center; gap: 6px; font-weight: 650; font-size: 22px; }
+.gems img { width: min(100%, 66px); }
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px clamp(20px, 4vw, 60px); }
+.beside .worm { width: clamp(90px, 15vw, 190px); }
+.beside .winner { width: clamp(150px, 26vw, 340px); border-radius: 18px; }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px 34px; margin-top: 26px; max-width: 780px; }
+.controls + p { margin-top: 30px; }
+.controls dt { font-weight: 650; font-size: 21px; }
+.controls dd { margin-top: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.links .button { background: #fff; color: var(--berry); }
+.dig > .bottom { background: #33215e; border-color: #ffffff30; color: #e6dcf5; }
+.dig > .bottom a { color: #e6dcf5; }
+
+/* Pages to read: support and privacy */
+
+.grass { height: 55px; background: url(images/grass.jpg) 50% 0 / auto 100%; }
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 14vw, 190px);
+  gap: 10px clamp(20px, 5vw, 80px);
+  max-width: 1040px;
+  padding: clamp(30px, 5vw, 64px) var(--gutter) clamp(48px, 7vw, 90px);
+}
+.read > img { position: sticky; top: 30px; }
+.read h1, .read h2 { color: var(--berry); font-family: var(--round); }
+.read h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 700; }
+.read h2 { margin: 38px 0 8px; font-size: 25px; font-weight: 600; }
+.read p, .read ul { max-width: 66ch; }
+.read p + p { margin-top: 12px; }
+.read .first { margin-top: 18px; font-size: 20px; }
+.read ul { margin-top: 8px; padding-left: 22px; }
+.read li + li { margin-top: 6px; }
+.read .button { margin-top: 20px; background: var(--berry); color: #fff; overflow-wrap: anywhere; }
+.date { margin-top: 40px; color: var(--quiet); }
+
+@media (max-width: 760px) {
+  .top { padding-block: 8px; }
+  .top nav { gap: 0 20px; }
+  /* Each half of the headline goes with its own world. */
+  .home h1 { display: block; }
+  .home h1 span, .home h1 span + span { display: block; padding-inline: var(--gutter); }
+  .worlds, .about { grid-template-columns: minmax(0, 1fr); }
+  .biwa .words { padding-inline: var(--gutter); }
+  .shot { flex: none; height: 300px; }
+  .pig .words { padding-inline: var(--gutter); }
+  .about { gap: 44px; }
+  .about > div, .about > div + div { padding-inline: var(--gutter); }
+  .gems { grid-template-columns: repeat(4, 1fr); }
+  .beside { grid-template-columns: minmax(0, 1fr); }
+  .beside .winner { width: min(100%, 250px); }
+  /* The upright picture ends right below the grass. */
+  .hole { margin-top: -6px; background: linear-gradient(#7b4e37, #7b4e37 9%, #8a4a2b 26%, #8c3a3c 46%, #7f2f58 64%, #55307c 82%, #33215e); }
+  .depths > section:first-child { padding-top: 34px; }
+  .pictures img { height: 250px; object-position: 64% 50%; }
+  .read { grid-template-columns: minmax(0, 1fr); }
+  .read > img { position: static; grid-row: 1; width: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

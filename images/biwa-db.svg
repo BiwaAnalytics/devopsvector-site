@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="squircle-clip">
+      <rect x="24" y="24" width="976" height="976" rx="224" ry="224" />
+    </clipPath>
+
+    <radialGradient id="bg-grad" cx="50%" cy="48%" r="60%" fx="50%" fy="46%">
+      <stop offset="0%" stop-color="#172d58" />
+      <stop offset="46%" stop-color="#0a152d" />
+      <stop offset="100%" stop-color="#040814" />
+    </radialGradient>
+
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34" />
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+    </linearGradient>
+
+    <linearGradient id="gold-body" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffe57f" />
+      <stop offset="28%" stop-color="#ffc53d" />
+      <stop offset="68%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#c97208" />
+    </linearGradient>
+
+    <linearGradient id="gold-shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
+      <stop offset="45%" stop-color="#fffbeb" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="gold-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="55%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <linearGradient id="wing-top-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="30%" stop-color="#56ccf2" />
+      <stop offset="72%" stop-color="#1ca3ec" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <linearGradient id="wing-bot-grad" x1="15%" y1="100%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="35%" stop-color="#38bdf8" />
+      <stop offset="75%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <linearGradient id="wing-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="wing-glow" x="-18%" y="-18%" width="136%" height="136%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feColorMatrix in="blur" type="matrix"
+        values="0 0 0 0 0.22
+                0 0 0 0 0.74
+                0 0 0 0 0.97
+                0 0 0 0.42 0" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="body-pill-clip">
+      <rect x="200" y="162" width="198" height="700" rx="99" ry="99" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <rect x="24" y="24" width="976" height="976" fill="url(#bg-grad)" />
+  </g>
+  <rect x="27" y="27" width="970" height="970" rx="221" ry="221" fill="none" stroke="url(#rim-grad)" stroke-width="6" />
+
+  <g transform="translate(512 512) scale(1.12) translate(-512 -512)">
+    <g filter="url(#wing-glow)">
+      <path d="M 382 162 L 606 162 C 522 216, 466 300, 424 410 L 424 260 C 424 210, 408 178, 382 162 Z"
+            fill="url(#wing-top-grad)" />
+      <path d="M 382 862 L 606 862 C 522 808, 466 724, 424 614 L 424 764 C 424 814, 408 846, 382 862 Z"
+            fill="url(#wing-bot-grad)" />
+
+      <path d="M 432 486
+               C 464 344, 540 198, 668 186
+               C 764 176, 826 248, 826 342
+               C 826 436, 756 496, 650 496
+               L 468 496
+               C 452 496, 439 492, 432 486 Z"
+            fill="url(#wing-top-grad)" />
+
+      <path d="M 548 258
+               C 596 208, 660 194, 720 206
+               C 758 214, 786 244, 796 280
+               C 740 246, 636 254, 548 296 Z"
+            fill="url(#wing-gloss)" />
+
+      <path d="M 432 538
+               C 464 680, 540 826, 668 838
+               C 764 848, 826 776, 826 682
+               C 826 588, 756 528, 650 528
+               L 468 528
+               C 452 528, 439 532, 432 538 Z"
+            fill="url(#wing-bot-grad)" />
+
+      <path d="M 550 562
+               C 632 544, 730 552, 788 612
+               C 744 584, 652 578, 560 594 Z"
+            fill="url(#wing-gloss)" opacity="0.65" />
+    </g>
+
+    <path d="M 464 468
+             C 502 384, 562 296, 646 286
+             C 706 278, 744 316, 744 366
+             C 744 424, 696 462, 628 464
+             L 474 468 Z"
+          fill="#071022" />
+    <path d="M 464 556
+             C 502 640, 562 728, 646 738
+             C 706 746, 744 708, 744 658
+             C 744 600, 696 562, 628 560
+             L 474 556 Z"
+          fill="#071022" />
+
+    <path d="M 538 432
+             C 568 380, 608 326, 656 322
+             C 694 318, 718 344, 718 376
+             C 718 412, 688 434, 642 434
+             L 546 434 Z"
+          fill="url(#gold-accent)" />
+    <path d="M 580 410
+             C 602 376, 628 348, 658 346
+             C 680 344, 694 358, 694 378
+             C 694 398, 676 410, 646 410
+             L 584 410 Z"
+          fill="#081124" />
+
+    <path d="M 538 592
+             C 568 644, 608 698, 656 702
+             C 694 706, 718 680, 718 648
+             C 718 612, 688 590, 642 590
+             L 546 590 Z"
+          fill="url(#gold-accent)" />
+    <path d="M 580 614
+             C 602 648, 628 676, 658 678
+             C 680 680, 694 666, 694 646
+             C 694 626, 676 614, 646 614
+             L 584 614 Z"
+          fill="#081124" />
+
+    <g clip-path="url(#body-pill-clip)">
+      <rect x="200" y="162" width="198" height="700" fill="url(#gold-body)" />
+      <rect x="200" y="162" width="54" height="700" fill="url(#gold-shine)" />
+      <rect x="196" y="392" width="206" height="72" fill="#071022" />
+      <rect x="196" y="560" width="206" height="72" fill="#071022" />
+    </g>
+    <rect x="202" y="164" width="194" height="696" rx="97" ry="97" fill="none" stroke="#fef08a" stroke-opacity="0.28" stroke-width="4" />
+  </g>
+</svg>
